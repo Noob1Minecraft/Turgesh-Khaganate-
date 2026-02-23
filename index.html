@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тюргешский каганат — Историческая 3D игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Канвас -->
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- ТВОЯ КАРТА (СВЕРХУ) -->
+    <div class="map-container">
+        <div class="map-header">
+            <span>🗺️ ТЮРГЕШСКИЙ КАГАНАТ • 724 г.</span>
+        </div>
+        <div class="map-frame">
+            <!-- ЗДЕСЬ ТВОЯ КАРТА - положи файл map.jpg в папку assets -->
+            <img src="assets/map.jpg" alt="Карта Тюргешского каганата" class="map-image" id="historicalMap">
+            <div class="map-markers">
+                <span class="marker" style="top: 30%; left: 40%;">🏛️ Суяб</span>
+                <span class="marker" style="top: 45%; left: 55%;">🏰 Тараз</span>
+                <span class="marker" style="top: 60%; left: 35%;">⚔️ Атлах</span>
+                <span class="marker" style="top: 70%; left: 45%;">🌊 Иссык-Куль</span>
+                <span class="marker" style="top: 25%; left: 70%;">🐉 Кашгар</span>
+                <span class="marker" style="top: 55%; left: 20%;">🏜️ Фергана</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ОСНОВНОЙ ИНТЕРФЕЙС (СЛЕВА) -->
+    <div class="main-ui">
+        <!-- Счётчик племён -->
+        <div class="clan-panel">
+            <div class="panel-title">𐰆𐰣:𐰸:𐰉𐰆𐰑𐰣 — ОН ОК БУДУН</div>
+            <div class="clan-counter">
+                <span id="clanCurrent">3</span>/<span id="clanMax">10</span>
+            </div>
+            <div class="clan-icons" id="clanIcons">
+                🟡 🟡 🟡 ⚫ ⚫ ⚫ ⚫ ⚫ ⚫ ⚫
+            </div>
+        </div>
+        
+        <!-- КНОПКИ -->
+        <div class="action-buttons">
+            <button class="action-btn" onclick="showHistory()">
+                📖 ИСТОРИЯ КАГАНАТА
+            </button>
+            <button class="action-btn" onclick="showDialogue('elder')">
+                👴 АКСАКАЛ
+            </button>
+            <button class="action-btn" onclick="showDialogue('suluk')">
+                👑 СУЛУК-КАГАН
+            </button>
+            <button class="action-btn" onclick="showConquest()">
+                ⚔️ ЗАВОЕВАНИЯ
+            </button>
+        </div>
+        
+        <!-- Текущий квест -->
+        <div class="quest-panel">
+            <div class="quest-title">📜 ТЕКУЩАЯ ЗАДАЧА</div>
+            <div class="quest-text" id="questText">
+                Поговори с аксакалом у юрты
+            </div>
+        </div>
+    </div>
+    
+    <!-- УПРАВЛЕНИЕ (СНИЗУ) -->
+    <div class="controls-panel">
+        <div class="control-item">
+            <span class="control-key">WASD</span>
+            <span class="control-desc">движение</span>
+        </div>
+        <div class="control-item">
+            <span class="control-key">E</span>
+            <span class="control-desc">диалог</span>
+        </div>
+        <div class="control-item">
+            <span class="control-key">ПРОБЕЛ</span>
+            <span class="control-desc">атака</span>
+        </div>
+        <div class="control-item">
+            <span class="control-key">M</span>
+            <span class="control-desc">карта</span>
+        </div>
+    </div>
+    
+    <!-- ИСТОРИЯ (ВСПЛЫВАЮЩЕЕ ОКНО) -->
+    <div id="historyPanel" class="history-panel hidden">
+        <div class="history-header">
+            <span>📖 ИСТОРИЯ ТЮРГЕШСКОГО КАГАНАТА</span>
+            <button onclick="closeHistory()">✕</button>
+        </div>
+        <div class="history-content" id="historyContent">
+            <!-- Заполняется из скрипта -->
+        </div>
+    </div>
+    
+    <!-- ДИАЛОГ (ВСПЛЫВАЮЩЕЕ ОКНО) -->
+    <div id="dialoguePanel" class="dialogue-panel hidden">
+        <div class="dialogue-header">
+            <span id="dialogueTitle">Аксакал</span>
+            <button onclick="closeDialogue()">✕</button>
+        </div>
+        <div class="dialogue-body">
+            <div class="dialogue-text" id="dialogueText"></div>
+            <div class="dialogue-options" id="dialogueOptions"></div>
+        </div>
+    </div>
+    
+    <!-- ЗАВОЕВАНИЯ (ВСПЛЫВАЮЩЕЕ ОКНО) -->
+    <div id="conquestPanel" class="conquest-panel hidden">
+        <div class="conquest-header">
+            <span>⚔️ ЗАВОЕВАНИЕ ТЕРРИТОРИЙ</span>
+            <button onclick="closeConquest()">✕</button>
+        </div>
+        <div class="conquest-content" id="conquestContent"></div>
+    </div>
+    
+    <!-- УВЕДОМЛЕНИЯ -->
+    <div id="notification" class="notification hidden"></div>
+    
+    <!-- ЭКРАН ПОБЕДЫ -->
+    <div id="victoryScreen" class="victory-screen hidden">
+        <div class="victory-content">
+            <h1>🏆 ТЫ СТАЛ КАГАНОМ!</h1>
+            <p>10 племён объединились под твоим знаменем</p>
+            <button class="victory-btn" onclick="location.reload()">Начать заново</button>
+        </div>
+    </div>
+    
+    <!-- ПОДКЛЮЧЕНИЕ СКРИПТОВ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+
+     <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ -->
+    <div class="language-switcher">
+        <button class="lang-btn active" onclick="setLanguage('ru')">🇷🇺 Русский</button>
+        <button class="lang-btn" onclick="setLanguage('kz')">🇰🇿 Қазақша</button>
+        <button class="lang-btn" onclick="setLanguage('en')">🇬🇧 English</button>
+    </div>
+    
+</body>
+</html>
